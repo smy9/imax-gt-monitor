@@ -1,0 +1,44 @@
+name: Monitor IMAX GT Tickets
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      test_notify:
+        description: '发送一条测试 Bark 通知（true / false）'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  check-tickets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run IMAX GT ticket monitor
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          MOVIE_NAMES: ${{ vars.MOVIE_NAMES }}
+          TEST_NOTIFY: ${{ github.event.inputs.test_notify || 'false' }}
+        run: python3 monitor.py
+
+      - name: Save notified state
+        run: |
+          if ! git diff --quiet state.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "Update notified showtimes state"
+            git push
+          fi
