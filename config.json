@@ -1,0 +1,16 @@
+{
+  "cinema_id": 1485,
+  "cinema_name": "万达影城（华南MALL-IMAXGT激光店）",
+  "hall_keyword": "IMAX",
+  "only_weekends_and_holidays": true,
+  "movies": [
+    {
+      "name": "复仇者联盟5",
+      "id": 1474442
+    },
+    {
+      "name": "沙丘3",
+      "id": 1503101
+    }
+  ]
+}
