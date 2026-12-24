@@ -5,10 +5,6 @@
   "only_weekends_and_holidays": true,
   "movies": [
     {
-      "name": "复仇者联盟5",
-      "id": 1474442
-    },
-    {
       "name": "沙丘3",
       "id": 1503101
     }
